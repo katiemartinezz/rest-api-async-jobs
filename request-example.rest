@@ -1,0 +1,51 @@
+# Example API requests for local development
+# Replace PORT and ACCESS_TOKEN_HERE before use
+
+POST http://localhost:PORT/users
+Content-Type: application/json
+
+{
+    "name": "",
+    "username": "",
+    "password": ""
+}
+
+###
+
+POST http://localhost:PORT/sessions
+Content-Type: application/json
+
+{
+    "username": "",
+    "password": ""
+}
+
+###
+
+POST http://localhost:PORT/sessions/tokens
+Content-Type: application/json
+
+{
+    "token": ""
+}
+
+###
+
+GET http://localhost:PORT/jobs
+Authorization: Bearer <ACCESS_TOKEN_HERE>
+
+###
+
+GET http://localhost:PORT/jobs/:id
+Authorization: Bearer  <ACCESS_TOKEN_HERE>
+
+POST http://localhost:PORT/jobs/upload
+Authorization: Bearer  <ACCESS_TOKEN_HERE>
+Content-Type: multipart/form-data
+
+input=@./test-files/sample.pdf
+
+### if post request above doesn't work, try command below in terminal 
+curl -X POST http://localhost:PORT/jobs/upload \
+  -H "Authorization: Bearer  <ACCESS_TOKEN_HERE>" \
+  -F "input=@./<FILE_PATH_HERE>"

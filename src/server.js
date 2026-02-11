@@ -32,7 +32,7 @@ const port = process.env.PORT || 3000;
         runWorkers();
 
         app.listen(port, () => {
-            console.log("server is listening on port 3000 ...")
+            console.log("server is listening on port...")
         });
     } catch (err) {
         console.error("there was an error: ", err);
