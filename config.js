@@ -8,6 +8,20 @@ const poolConnection = {
     password: process.env.POSTGRES_PASSWORD,
 }
 
+const queueName = "my-queue";
+const redisConnection = {
+    host: process.env.REDIS_HOST,
+    port: process.env.REDIS_PORT,
+};
+const jobOptions = {
+    attempts: 1,        // only try once
+    removeOnComplete: true,
+    removeOnFail: true
+};
+
 module.exports = {
-    poolConnection
+    poolConnection,
+    queueName,
+    jobOptions,
+    redisConnection
 }
